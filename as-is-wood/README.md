@@ -1,4 +1,4 @@
-# As-Is Wood
+# Bellevue Firewood Depot
 
 A low-bandwidth, accessible, static small-business site for Bellevue ZIP 98008.
 Build: `node build.mjs` (no third-party dependencies). Output: `dist/`.

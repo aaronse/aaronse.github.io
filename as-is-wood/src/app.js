@@ -14,7 +14,7 @@ if(raw){
   const price=data.prices[s.id][g.id];
   get('total').textContent='$'+(price+d.fee);
   get('estimate-detail').textContent='$'+price+' wood'+(d.fee?' + $'+d.fee+' delivery per trip':' · self-load pickup')+'. Confirm availability.';
-  request='Hi As-Is Wood! I’m interested in '+s.label+' ('+s.volume+' ft³ stacked) of '+g.label.toLowerCase()+' softwood, '+d.label.toLowerCase()+', estimated $'+(price+d.fee)+'. Please confirm availability, wood moisture, safe access, pickup/delivery timing and payment. Thanks!';
+  request='Hi Bellevue Firewood Depot! I’m interested in '+s.label+' ('+s.volume+' ft³ stacked) of '+g.label.toLowerCase()+' softwood, '+d.label.toLowerCase()+', estimated $'+(price+d.fee)+'. Please confirm availability, wood moisture, safe access, pickup/delivery timing and payment. Thanks!';
   get('copy-status').textContent='';
  };
  [qty,grade,method].forEach(el=>el.addEventListener('change',update));update();
