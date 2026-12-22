@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 80" width="344" height="80" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Bellevue Firewood Depot — fire and tree growth rings</title>
+  <defs>
+    <linearGradient id="bark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe3a2"/><stop offset="1" stop-color="#af702b"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0.18" y2="0">
+      <stop stop-color="#e37631"/><stop offset=".54" stop-color="#f6a53d"/><stop offset="1" stop-color="#ffe0a1"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#ffba51"/><stop offset="1" stop-color="#fff5ce"/>
+    </linearGradient>
+  </defs>
+  <!-- Original end-grain log seal. No borrowed retailer branding. -->
+  <g>
+    <path d="M39 5C59 4 75 19 75 39c0 20-15 36-35 36C20 76 4 60 4 40 4 20 19 5 39 5Z" fill="#1f3a2e" stroke="url(#bark)" stroke-width="2.5"/>
+    <path d="M39 12C56 11 68 24 68 40c0 17-12 29-29 29C23 69 11 56 11 40 11 24 23 12 39 12Z" fill="none" stroke="#c69245" stroke-width="1.1" opacity=".7"/>
+    <path d="M38 19C54 19 61 30 61 40c0 12-10 23-22 23-14 0-22-9-22-23 0-10 9-21 21-21Z" fill="none" stroke="#c69245" stroke-width="1" opacity=".55"/>
+    <path d="M39 25C48 25 54 32 54 41c0 9-7 15-15 15s-15-6-15-15c0-9 6-16 15-16Z" fill="none" stroke="#c69245" stroke-width="1" opacity=".4"/>
+    <path d="M17 15l10 12M65 56l-8-5" stroke="#d2a25a" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+    <path d="M20 63h38" stroke="#e3ac5a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40 12c3 10-5 15-3 24 5-3 8-10 8-16 12 10 18 21 14 31-3 9-10 14-20 14-13 0-23-9-21-21 1-7 5-13 9-18 0 8 3 11 6 12-1-11 7-17 7-26Z" fill="url(#flame)" stroke="#ffb55d" stroke-width=".6"></path>
+    <path d="M40 34c0 8-10 11-9 19 0 7 5 10 9 10 7 0 12-6 10-13-1-4-5-9-10-16Z" fill="url(#core)"></path>
+    <circle cx="53" cy="26" r="1.9" fill="#ffd895" opacity="0"></circle>
+    <circle cx="24" cy="22" r="1.45" fill="#f6b65e" opacity="0"></circle>
+    <circle cx="43" cy="12" r="1.25" fill="#ffd895" opacity="0"></circle>
+  </g>
+  <g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+    <text x="88" y="32" fill="#fffdf8" font-size="19" font-weight="750" letter-spacing="3.4">BELLEVUE</text>
+    <text x="88" y="57" fill="#f3b75d" font-size="23" font-weight="850" letter-spacing=".25">FIREWOOD DEPOT</text>
+  </g>
+</svg>

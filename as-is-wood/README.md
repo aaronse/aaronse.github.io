@@ -12,3 +12,8 @@ Edit `pricing.json` and run the build. Set globalMultiplier to 0.90 or 0.85 for 
 - Confirm moisture samples, actual availability, inventory photos, rounds dimensions and payment/photo coordination. Do not publish home address; provide it privately after confirming pickup.
 - Delivery is conditional on safe roads and rated payload. Do not promise availability, response times, or online payment.
 - Migrate the static build to Maker Galaxy when owner-authorized infrastructure/registration is available. No unrelated existing site or shared renderer code is modified. This is a standalone emergency launch, not a native shared-renderer bundle.
+
+## UI and regression checks
+- Fast syntax check: `node gate.mjs --fast`. Full static build and structural regression check: `node gate.mjs`.
+- To run the browser-frame probe, build, copy `tools/ux-probe.html` to `dist/__qa/index.html`, open that preview route, and inspect its JSON. Remove `dist/__qa` before packaging. Optional compare mode expects a prior build in `dist/__qa/old/`.
+- Before production claims, check the real phone, contrast/focus/hover states and verified contact transport. The visual probe is not a full accessibility audit.

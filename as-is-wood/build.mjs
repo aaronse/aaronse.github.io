@@ -19,5 +19,5 @@ const data={sizes:sizes.map(([id,label,volume])=>({id,label,volume})),grades:gra
 mkdirSync('dist',{recursive:true});
 const repl={'{{PRICE_ROWS}}':rowHtml,'{{QUARTER_PRICE}}':prices.quarter.dry,'{{EIGHTH_PRICE}}':prices.eighth.dry,'{{PRICE_DATA}}':JSON.stringify(data).replace(/</g,'\\u003c'),'{{UPDATED}}':p.updated};
 for(const page of ['index.html','faq.html']){let html=readFileSync('src/'+page,'utf8');for(const [key,val] of Object.entries(repl))html=html.replaceAll(key,String(val));assert.ok(!html.includes('{{'));writeFileSync('dist/'+page,html)}
-for(const asset of ['style.css','app.js','logo.svg'])copyFileSync('src/'+asset,'dist/'+asset);
+for(const asset of ['style.css','app.js','logo.svg','logo-still.svg'])copyFileSync('src/'+asset,'dist/'+asset);
 console.log(JSON.stringify({delivered,pickup,prices},null,2));

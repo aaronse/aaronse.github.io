@@ -10,17 +10,6 @@
     <linearGradient id="core" x1="0" y1="1" x2="0" y2="0">
       <stop stop-color="#ffba51"/><stop offset="1" stop-color="#fff5ce"/>
     </linearGradient>
-    <style>
-      .outer{transform-origin:38px 61px;animation:flicker 2.65s ease-in-out infinite}
-      .inner{transform-origin:38px 61px;animation:core-flicker 1.95s ease-in-out infinite}
-      .spark{animation:rise 3.5s ease-out infinite;transform-origin:center;opacity:0}
-      .spark.second{animation-delay:1.5s}
-      .spark.third{animation-delay:2.45s}
-      @keyframes flicker{0%,100%{transform:rotate(-2deg) scale(1,1)}28%{transform:rotate(2.5deg) scale(.96,1.045)}56%{transform:rotate(-3deg) scale(1.045,.96)}77%{transform:rotate(1deg) scale(.985,1.025)}}
-      @keyframes core-flicker{0%,100%{transform:rotate(3deg) scale(1,.97)}40%{transform:rotate(-4deg) scale(.91,1.08)}70%{transform:rotate(1deg) scale(1.08,.94)}}
-      @keyframes rise{0%,9%{transform:translate(0,5px) scale(.75);opacity:0}17%{opacity:.9}65%{transform:translate(6px,-14px) scale(.55);opacity:0}100%{opacity:0}}
-      @media (prefers-reduced-motion:reduce){.outer,.inner,.spark{animation:none}.spark{opacity:0}}
-    </style>
   </defs>
   <!-- Original end-grain log seal. No borrowed retailer branding. -->
   <g>
@@ -30,11 +19,11 @@
     <path d="M39 25C48 25 54 32 54 41c0 9-7 15-15 15s-15-6-15-15c0-9 6-16 15-16Z" fill="none" stroke="#c69245" stroke-width="1" opacity=".4"/>
     <path d="M17 15l10 12M65 56l-8-5" stroke="#d2a25a" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
     <path d="M20 63h38" stroke="#e3ac5a" stroke-width="2" stroke-linecap="round"/>
-    <path class="outer" d="M40 12c3 10-5 15-3 24 5-3 8-10 8-16 12 10 18 21 14 31-3 9-10 14-20 14-13 0-23-9-21-21 1-7 5-13 9-18 0 8 3 11 6 12-1-11 7-17 7-26Z" fill="url(#flame)" stroke="#ffb55d" stroke-width=".6"/>
-    <path class="inner" d="M40 34c0 8-10 11-9 19 0 7 5 10 9 10 7 0 12-6 10-13-1-4-5-9-10-16Z" fill="url(#core)"/>
-    <circle class="spark" cx="53" cy="26" r="1.9" fill="#ffd895"/>
-    <circle class="spark second" cx="24" cy="22" r="1.45" fill="#f6b65e"/>
-    <circle class="spark third" cx="43" cy="12" r="1.25" fill="#ffd895"/>
+    <path d="M40 12c3 10-5 15-3 24 5-3 8-10 8-16 12 10 18 21 14 31-3 9-10 14-20 14-13 0-23-9-21-21 1-7 5-13 9-18 0 8 3 11 6 12-1-11 7-17 7-26Z" fill="url(#flame)" stroke="#ffb55d" stroke-width=".6"><animateTransform attributeName="transform" type="rotate" values="0 39 62;3 39 62;-3 39 62;2 39 62;-2 39 62;0 39 62" dur="2.4s" repeatCount="2" fill="remove"/></path>
+    <path d="M40 34c0 8-10 11-9 19 0 7 5 10 9 10 7 0 12-6 10-13-1-4-5-9-10-16Z" fill="url(#core)"><animateTransform attributeName="transform" type="rotate" values="0 39 62;-4 39 62;3 39 62;-2 39 62;0 39 62" dur="1.6s" repeatCount="3" fill="remove"/></path>
+    <circle cx="53" cy="26" r="1.9" fill="#ffd895" opacity="0"><animate attributeName="opacity" values="0;.8;.65;0" dur="1.3s" begin="0.2s" fill="remove"/><animateTransform attributeName="transform" type="translate" values="0 0;3 -12" dur="1.3s" begin="0.2s" fill="remove"/></circle>
+    <circle cx="24" cy="22" r="1.45" fill="#f6b65e" opacity="0"><animate attributeName="opacity" values="0;.8;.65;0" dur="1.3s" begin="1.0s" fill="remove"/><animateTransform attributeName="transform" type="translate" values="0 0;3 -12" dur="1.3s" begin="1.0s" fill="remove"/></circle>
+    <circle cx="43" cy="12" r="1.25" fill="#ffd895" opacity="0"><animate attributeName="opacity" values="0;.8;.65;0" dur="1.3s" begin="2.0s" fill="remove"/><animateTransform attributeName="transform" type="translate" values="0 0;3 -12" dur="1.3s" begin="2.0s" fill="remove"/></circle>
   </g>
   <g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
     <text x="88" y="32" fill="#fffdf8" font-size="19" font-weight="750" letter-spacing="3.4">BELLEVUE</text>

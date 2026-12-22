@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>UX audit preview</title><style>body{font:14px system-ui}iframe{border:0;margin:4px;width:360px;height:740px}pre{white-space:pre-wrap}</style><h1>UX audit</h1><pre id="out">Measuring...</pre><div id="frames"></div>
+<script>
+const dims=[[360,740],[390,844],[768,1024],[1440,900]];
+const runs=[];
+function measure(f,version,page,w,h){
+ const d=f.contentDocument,win=f.contentWindow,root=d.documentElement;
+ const rect=e=>e.getBoundingClientRect();
+ const visible=e=>rect(e).width>0&&rect(e).height>0&&win.getComputedStyle(e).visibility!=='hidden';
+ const targets=[...d.querySelectorAll('a.btn,header nav a,footer a, .mobile-bar a, .faq-tools nav a, select,input,button,summary')].filter(visible);
+ const actionable=targets.filter(e=>!e.classList.contains('brand'));
+ const logo=d.querySelector('.nav .brand-logo'), nav=d.querySelector('.nav'), h1=d.querySelector('h1'), tbl=d.querySelector('#prices table'), primary=[...d.querySelectorAll('.mobile-bar .btn')].find(visible)||d.querySelector('.nav>.btn');
+ const primaryButtons=[...d.querySelectorAll('.btn:not(.outline):not(.quiet):not(.dark)')].filter(visible).map(e=>{const c=win.getComputedStyle(e);return [e.textContent.trim(),c.color,c.backgroundColor]});
+ return {primaryButtons,version,page,viewport:win.innerWidth+'x'+win.innerHeight,head:Math.round(rect(nav).height),fold:Math.round(rect(h1).top),tableTop:tbl?Math.round(rect(tbl).top):null,overflow:Math.max(0,root.scrollWidth-root.clientWidth),checked:actionable.length,small:actionable.filter(e=>rect(e).width<44||rect(e).height<44).map(e=>(e.textContent.trim().slice(0,35)||e.id)+':'+Math.round(rect(e).width)+'x'+Math.round(rect(e).height)),logo:Math.round(rect(logo).width),logoLoaded:logo.complete&&logo.naturalWidth>0,primary:primary?.textContent,primaryVisible:primary&&visible(primary),price:tbl?d.querySelector('#total').textContent:null,faq:d.querySelector('#faq-count')?.textContent||null};
+}
+const jobs=(location.search.includes("compare")?['old','new']:['new']).flatMap(version=>['index.html','faq.html'].flatMap(page=>dims.map(([w,h])=>[version,page,w,h])));
+(async()=>{for(const [version,page,w,h] of jobs){const f=document.createElement('iframe');f.style.width=w+'px';f.style.height=h+'px';f.title=version+' '+page+' '+w;f.src=(version==='old'?'old/':'../')+page;document.querySelector('#frames').append(f);await new Promise(r=>f.addEventListener('load',r,{once:true}));runs.push(measure(f,version,page,w,h));document.querySelector('#out').textContent=JSON.stringify(runs,null,2);f.remove()}document.querySelector('#out').dataset.done='true'})();
+</script></html>

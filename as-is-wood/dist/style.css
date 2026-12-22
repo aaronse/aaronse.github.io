@@ -10,3 +10,36 @@
 
 /* Animated, accessible SVG wordmark. Reduced motion is handled inside the SVG. */
 .brand{gap:0;flex:none;line-height:0}.brand-logo{display:block;width:258px;height:auto;max-width:100%}.footer .brand-logo{width:245px}.nav .brand-logo{width:255px}@media(max-width:900px){.nav .brand-logo{width:220px}}@media(max-width:650px){.nav .brand-logo{width:212px}.nav{gap:.4rem}.nav nav{flex-wrap:wrap;gap:.35rem 1rem}.footer .brand-logo{width:212px}}
+
+/* Consumer/phone-first conversion: one bright action, quiet secondary, 44px targets. */
+:root{--radius-button:7px;--focus-ring:#a96318;--focus-dark:#ffe0a1;--button-hover:#ffce87;--outline-dark:#a1b5a5;--outline-light:#65756b;--button-label:#203026}
+.btn{border-radius:var(--radius-button);min-height:48px;white-space:nowrap;max-width:100%;color:var(--button-label);font-variant-numeric:tabular-nums}
+.btn:hover{background:var(--button-hover)}.btn.small{min-height:44px}.btn.outline{border-color:var(--outline-dark)}.btn.outline:hover{background:#ffffff18}.btn:active{filter:brightness(.95)}
+.btn.quiet,.contact .btn.quiet{color:var(--ink);background:transparent;border-color:var(--outline-light);box-shadow:none}.contact .btn.quiet:hover{background:#fffdf8}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--focus-ring)}.header :focus-visible,.hero :focus-visible,.honor :focus-visible,.footer :focus-visible,.mobile-bar :focus-visible{outline-color:var(--focus-dark)}
+.nav nav a,.footer a:not(.brand),.outage a,.faq-tools nav a{display:inline-flex;align-items:center;min-height:44px}.footer a:not(.brand){margin-right:.8rem}.nav .brand picture{display:block}.nav .brand{min-height:44px}.hero h1{font-size:clamp(3rem,7vw,6rem)}
+.price-layout{margin-bottom:1.3rem}.grades{margin-bottom:0}.grade{padding:1rem}.grade-label{margin-bottom:.3rem}
+#estimate{scroll-margin-top:12px}.faq-tools nav{gap:.2rem}.faq-tools nav a{line-height:1.2}.faq-hero{padding:2.5rem 0}.faq-hero h1{font-size:clamp(2.8rem,6vw,4.75rem)}
+@media(max-width:900px){.nav .brand-logo{width:195px}.price-layout{grid-template-columns:minmax(0,1.35fr) minmax(245px,1fr)}}
+@media(max-width:650px){
+ html{scroll-padding-top:74px;scroll-padding-bottom:78px}
+ .nav{min-height:64px;flex-wrap:nowrap;gap:.5rem;padding-block:.35rem}.nav .brand-logo{width:clamp(148px,46vw,185px)}
+ .nav nav{flex-wrap:nowrap;gap:.6rem}.nav nav a{font-size:.85rem}.nav nav a[href$="#honor"]{display:none}
+ .hero{padding:1.15rem 0 1.35rem}.hero-grid{grid-template-columns:1fr;gap:0}
+ .hero .eyebrow{font-size:.75rem;margin-bottom:.5rem}.hero h1{font-size:clamp(2.65rem,10vw,4.4rem)}
+ .hero-lede{font-size:1rem;line-height:1.5;margin-top:.65rem}.hero-actions{margin-top:.85rem;gap:.5rem;flex-wrap:nowrap}
+ .hero-actions .btn{flex:1;padding:.65rem .5rem;min-width:0;font-size:.94rem}.hero-note{margin-top:.6rem;font-size:.84rem}
+ .hero-photo{display:none}.outage-inner{padding-block:.75rem;gap:.55rem;flex-wrap:nowrap}.outage p{font-size:.86rem;line-height:1.45}
+ .outage a{display:none}.outage strong{font-size:.95rem}.alert-icon{width:27px;height:27px;font-size:.9rem}
+ .section{padding-block:1.75rem}.section-heading{margin-bottom:1rem}.section-heading>p{font-size:.95rem}
+ #prices .section-heading h2{font-size:2.45rem}.price-layout{grid-template-columns:minmax(0,1fr)}.grades{gap:.5rem}
+ .mobile-bar{gap:.6rem}.mobile-bar>a:first-child{color:var(--button-label);flex:1.5;font-weight:790;min-height:48px}.mobile-bar .btn.outline{flex:1;color:white;min-height:48px;padding:.6rem}
+ .mobile-bar .btn{min-height:48px}.faq-tools nav{gap:.25rem .7rem}.faq-tools nav a{min-height:44px}
+ .faq-hero{padding:1.2rem 0 1.5rem}.faq-hero p:not(.eyebrow){margin-top:.65rem;font-size:1rem}
+}
+.hero-note .honor-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.hero-note{margin-top:.2rem}
+@media(max-width:650px){.hero-note{margin-top:0}}
+.nav nav a,.footer a:not(.brand),.faq-tools nav a,.outage a{min-width:44px}
+@media(max-width:650px){.nav nav a{justify-content:center}}
+@media(min-width:651px){.hero{padding-block:clamp(1.75rem,3vw,3rem)}.hero-photo{min-height:320px}.hero h1{font-size:clamp(3rem,6vw,5.5rem)}}
+@media(max-width:650px){.hero-note span{display:inline-block}.hero-note .honor-link{min-height:44px}.section-heading>p{line-height:1.5}}

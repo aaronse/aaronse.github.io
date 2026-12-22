@@ -1,0 +1,30 @@
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const fast=process.argv.includes('--fast');
+const root=process.argv.find(x=>x.startsWith('--root='))?.slice(7)||'dist';
+const read=(base,file)=>readFileSync(base+'/'+file,'utf8');
+const checkScript=()=>execFileSync(process.execPath,['--check','src/app.js']);
+checkScript();
+if(fast) process.exit(0);
+if(root==='dist')execFileSync(process.execPath,['build.mjs'],{stdio:'pipe'});
+for(const page of ['index.html','faq.html']){
+ const h=read(root,page);
+ assert.match(h,/<h1[ >]/,page+': missing main heading');
+ assert.equal((h.match(/<h1[ >]/g)||[]).length,1,page+': expected one H1');
+ const headings=[...h.matchAll(/<h([1-6])[^>]*>(.*?)<\/h\1>/gs)].map(m=>m[2].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase());
+ assert.equal(new Set(headings).size,headings.length,page+': duplicate headings');
+ for (const name of headings) assert.ok(!/^(about |welcome to|our services include)|:$/.test(name),page+': generic heading '+name);
+ assert.match(h,/<picture><source media="\(prefers-reduced-motion: reduce\)" srcset="logo-still.svg">/);
+ assert.match(h,/<div class="mobile-bar"><a class="btn" href="(?:index\.html)?#estimate">Plan pickup<\/a><a class="btn outline"/);
+ assert.ok(!/href=["']tel:425-000-0000/.test(h),page+': placeholder linked as real phone');
+ assert.ok(!h.includes('{{'),page+': unexpanded placeholders');
+}
+const home=read(root,'index.html'), faq=read(root,'faq.html'), svg=read(root,'logo.svg'),still=read(root,'logo-still.svg');
+assert.ok(home.indexOf('<table>')<home.indexOf('class="grades"'),'Prices must precede grade cards');
+assert.ok(!/keyframes|repeatCount="indefinite"|<script/i.test(svg),'Logo must be finite SVG-native animation');
+assert.ok(/<animateTransform/.test(svg),'Animated logo missing');
+assert.ok(!/<animate|<script|keyframes/i.test(still),'Reduced-motion asset must be static');
+const data=JSON.parse(home.match(/<script type="application\/json" id="price-data">(.*?)<\/script>/s)[1]);
+for(const size of data.sizes)for(const grade of data.grades)assert.ok(home.includes('$'+data.prices[size.id][grade.id]),'Missing price');
+assert.equal((faq.match(/<details(?:\s|>)/g)||[]).length,22,'FAQ answer count changed');
