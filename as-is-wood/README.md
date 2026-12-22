@@ -1,0 +1,14 @@
+# As-Is Wood
+
+A low-bandwidth, accessible, static small-business site for Bellevue ZIP 98008.
+Build: `node build.mjs` (no third-party dependencies). Output: `dist/`.
+Preview: `python -m http.server 8000 --directory dist`.
+
+## Updating pricing
+Edit `pricing.json` and run the build. Set globalMultiplier to 0.90 or 0.85 for a 10% or 15% change to all wood prices; rounding occurs last. Keep delivery fees separate. The same model emits the static table and the estimator data. See `research/pricing.md` for source quality and assumptions.
+
+## Launch checklist
+- Replace explicitly marked 425-000-0000 placeholder and enable real contact once approved.
+- Confirm moisture samples, actual availability, inventory photos, rounds dimensions and payment/photo coordination. Do not publish home address; provide it privately after confirming pickup.
+- Delivery is conditional on safe roads and rated payload. Do not promise availability, response times, or online payment.
+- Migrate the static build to Maker Galaxy when owner-authorized infrastructure/registration is available. No unrelated existing site or shared renderer code is modified. This is a standalone emergency launch, not a native shared-renderer bundle.

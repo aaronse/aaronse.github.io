@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-21",
+  "globalMultiplier": 1,
+  "roundTo": 5,
+  "gradeMultipliers": {"dry": 1, "partial": 0.75, "green": 0.55},
+  "sources": {
+    "eastside": {"name": "Eastside Firewood · mixed conifer, delivered", "url": "https://eastsidefirewood.com/", "quarter": 210, "half": 260, "full": 460},
+    "evergreen": {"name": "Evergreen Firewood · Douglas fir, delivered", "url": "https://evergreenfirewood.com/bellevue/", "half": 315, "full": 525},
+    "private": {"name": "Woodinville private seller · seasoned, advertised local delivery", "url": "https://offerup.com/item/detail/c64da8b2-4030-3d4e-b84b-b13933112ed6", "quarter": 130, "half": 250}
+  },
+  "weights": {
+    "quarter": {"eastside": 0.65, "private": 0.35},
+    "half": {"eastside": 0.5, "evergreen": 0.35, "private": 0.15},
+    "full": {"eastside": 0.6, "evergreen": 0.4}
+  },
+  "pickupDeductions": {"quarter": 50, "third": 50, "half": 65, "full": 65},
+  "eighthOfQuarter": 0.57,
+  "delivery": [{"label":"Pickup","fee":0},{"label":"Within 3 miles","fee":50},{"label":"Within 5 miles","fee":75},{"label":"Within 10 miles","fee":100}]
+}
