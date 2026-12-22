@@ -1,3 +1,9 @@
+# Historical Bellevue Firewood Depot source
+
+**Archived authoring mirror.** The canonical site source is now [site-bellwood-web](https://github.com/aaronse/site-bellwood-web). This branch is retained solely for earlier history; its files and contact details may be stale. Make future site, spec, pricing and research changes in the tenant repository. Generated deployment output is independent.
+
+---
+
 # Bellevue Firewood Depot
 
 A low-bandwidth, accessible, static small-business site for Bellevue ZIP 98008.
